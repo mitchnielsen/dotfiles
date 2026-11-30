@@ -13,7 +13,7 @@ git:
     - type: extDiff
       command: difft --color=always --context={{diffContext}}
     - colorArg: always
-      command: "delta-auto --paging=never"
+      command: "delta --paging=never"
 os:
   editPreset: 'nvim'
 keybinding:
