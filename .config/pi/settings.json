@@ -8,9 +8,8 @@
   ],
   "deviceId": "d8b37076-ba86-4b5d-a2e2-1c081af69b12",
   "hideThinkingBlock": true,
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.10.0",
   "packages": [
-    "git:git@github.com:prefecthq/internal-skills.git",
     "npm:pi-subagents"
   ],
   "prompts": [
