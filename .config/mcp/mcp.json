@@ -24,6 +24,10 @@
     "superlogical": {
       "type": "http",
       "url": "https://www.superlogical.com/rex/community-mcp"
+    },
+    "prefect-internal-skills": {
+      "type": "http",
+      "url": "https://prefect-internal-skills.fastmcp.app/mcp"
     }
   }
 }
