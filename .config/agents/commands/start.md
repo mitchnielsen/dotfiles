@@ -54,6 +54,5 @@ After I approve the pitch, implement it autonomously and unattended.
 
 - Implement the approved pitch exactly.
 - If tests exist, do not declare victory until they pass.
-- Do not stop at partial implementations.
 - If implementation requires any deviation from the pitch, stop and
   report what changed and why before continuing.

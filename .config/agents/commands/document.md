@@ -14,6 +14,5 @@ Follow best practices for good technical documentation. Some references:
 Rules:
 - Keep related information together. If documentation exists on this topic,
   add it in the same general area.
-- Ensure the information is accurate.
 - If you need any clarification on common knowledge, use the web search tool.
 - If you need any clarification from me, just ask.

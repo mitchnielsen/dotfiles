@@ -52,18 +52,12 @@ If Fidelity 1099-Rs appear with distribution code 2 (one for Mitchell, one for B
 
 ### Standard vs. Itemized
 Compare:
-- **Standard (MFJ 2025): $30,000**
-- Itemized: SALT capped at $10,000 + charitable contributions (only deductible if itemizing; the pandemic-era universal charitable deduction expired after 2021)
+- **Standard deduction (MFJ):** look up the current tax year's amount from the IRS. Do not reuse a prior year's figure.
+- Itemized: SALT up to the current year's cap (look up the cap and any income phase-down) + charitable contributions (only deductible if itemizing)
 - Standard deduction typically wins given renter status (no mortgage interest)
 
-### Tax Brackets (2025 MFJ)
-- 10%: $0 – $23,850
-- 12%: $23,851 – $96,950
-- 22%: $96,951 – $206,700
-- 24%: $206,701 – $394,600
-- 32%: $394,601 – $501,050
-- 35%: $501,051 – $751,600
-- 37%: over $751,600
+### Tax Brackets (MFJ)
+**Look up the current tax year's MFJ brackets from the IRS** before calculating. Search: `site:irs.gov [TAX YEAR] tax rate schedules married filing jointly`
 
 ### Additional Federal Taxes
 - **NIIT (3.8%)**: on lesser of net investment income or MAGI over $250,000 (MFJ). Interest/dividends count; IRA distributions generally do not.
