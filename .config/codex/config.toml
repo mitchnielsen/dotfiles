@@ -7,10 +7,10 @@ trust_level = "trusted"
 [projects."/Users/mitch/code"]
 trust_level = "trusted"
 
-[projects."/Users/mitch/code/github.com/prefecthq/nebula/main"]
+[projects."/Users/mitch/code/github.com/prefecthq/nebula"]
 trust_level = "trusted"
 
-[projects."/Users/mitch/code/github.com/prefecthq/horizon/main"]
+[projects."/Users/mitch/code/github.com/prefecthq/horizon"]
 trust_level = "trusted"
 
 [mcp_servers.linear]
