@@ -19,7 +19,7 @@
 
 - Never use `--no-verify` to bypass commit hooks. Fix the errors.
 - Never amend or squash commits unless explicitly told.
-- Never make assumptions. Verify with existing code.
+- Check claims about the code against the code before acting on them.
 
 ## Specific Guidelines
 

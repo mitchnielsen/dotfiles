@@ -208,13 +208,9 @@ Aim for the information architecture to be isomorphic to the concept model. When
 
 This yields a maintenance signal. When you go to add information and there is no clean place for it — it half-fits two pages, or it needs a section that breaks the flow — that friction means a concept has drifted, and it is time to reshuffle. Treat placement friction as a refactor trigger, the way you would treat a code smell. Periodic, deliberate reorganization passes are real work, not cleanup.
 
-## You Cannot Parallelize This
+## One Coherence Owner
 
-Say this part out loud at the start of any documentation effort. If docs are written the way features are built — each contributor owns the page for their feature — the result is locally good, globally incoherent documentation, with certainty, because no one is holding the whole.
-
-You need a single coherence-owner: someone whose job is to read the entire corpus periodically, feel the seams, and rewrite for one worldview. A model is what makes one person able to do this at scale — it can hold the corpus, propose the global reorganization, and execute the moves. But it is an instrument for that person's taste, not a substitute for it. A model can enforce a worldview; it cannot decide whether the worldview is right.
-
-Name the coherence-owner. Give them the worldview as the thing they defend. Budget global rewrites as real work.
+Pages written separately, each by its feature's owner, come out locally good and globally incoherent. When you work on a documentation set, read across the corpus, not only the page in front of you, and rewrite toward one worldview. When pages are drafted in parallel, finish with a single pass over the whole set. You can enforce a worldview but not decide whether it is right. When the worldview itself is in question, raise it with the user.
 
 ## Keep the Authored Surface Small
 

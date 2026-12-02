@@ -9,10 +9,9 @@ recent commits have changed the effect of the pull request.
 Use `gh pr diff` to see an accurate changeset compared to the target
 branch.
 
-Remember that edits to the PR title and/or description may have changed,
-so collect the current title and description before deciding what to change.
-This will ensure that any details added or removed since we created
-the pull request are considered.
+The title or description may have been edited since the PR was created.
+Read the current versions before deciding what to change, and keep
+details someone added by hand.
 
 Follow the `open-pr` skill from prefect-internal-skills for title and
 description conventions. Include an ASCII diagram when it helps a reviewer.

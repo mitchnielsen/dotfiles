@@ -567,6 +567,8 @@ Deliver the draft, the brief "still-AI" bullets, the final rewrite, and (optiona
 
 ## Full Example
 
+The people, studies, and first-person anecdotes in the rewrites below are illustrative. In real rewrites, add no people, quotes, sources, or personal experiences that the original text does not contain.
+
 **Before (AI-sounding):**
 > Great question! Here is an essay on this topic. I hope this helps!
 >

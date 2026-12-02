@@ -37,8 +37,7 @@ Examples:
 - Focus on **what** changed and **why**, not how.
 - Be conversational and humble. Avoid "comprehensive" or confident
   "root cause" claims.
-- Keep it brief. 2-3 lines of session context in the body after the
-  subject line.
+- Keep the body short enough for a reviewer to read at a glance.
 - Include contextual links (logs, issues, PRs) that help a reviewer
   get oriented.
 - Always mention related issues when available:
