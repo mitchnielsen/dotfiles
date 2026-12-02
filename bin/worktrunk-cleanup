@@ -14,32 +14,36 @@ if ! command -v gh >/dev/null 2>&1; then
   exit 1
 fi
 
-worktrees_json="$($wt_bin list --format json)"
-merged_prs_json="$(gh pr list --state merged --limit 200 --json closedAt,headRefName,mergedAt,number,state,title,url)"
-closed_prs_json="$(gh pr list --state closed --limit 200 --json closedAt,headRefName,mergedAt,number,state,title,url)"
+worktrees_tsv="$(
+  $wt_bin list --format json | jq -r '
+    .items[]
+    | select((.worktree.main // false) | not)
+    | select(.branch != null)
+    | [.worktree.path, .branch]
+    | @tsv
+  '
+)"
 
 candidates="$(
-jq -rn \
-  --argjson worktrees "$worktrees_json" \
-  --argjson merged_prs "$merged_prs_json" \
-  --argjson closed_prs "$closed_prs_json" '
-  ($merged_prs + $closed_prs | map({key: .headRefName, value: .}) | from_entries) as $pr_by_branch
-  | $worktrees.items[]
-  | select((.worktree.main // false) | not)
-  | select(.branch != null)
-  | . as $row
-  | $pr_by_branch[$row.branch] as $pr
-  | select($pr != null)
-  | [
-      $row.worktree.path,
-      $row.branch,
-      ("#" + ($pr.number | tostring)),
-      ($pr.state | ascii_downcase),
-      (($pr.mergedAt // $pr.closedAt // "") | split("T")[0]),
-      ($pr.title // "")
-    ]
-  | @tsv
-')"
+  while IFS=$'\t' read -r path branch; do
+    [[ -n "$branch" ]] || continue
+    gh pr list --head "$branch" --state all --limit 1 \
+      --json closedAt,mergedAt,number,state,title \
+      | jq -r --arg path "$path" --arg branch "$branch" '
+        .[0] // empty
+        | select(.state != "OPEN")
+        | [
+            $path,
+            $branch,
+            ("#" + (.number | tostring)),
+            (.state | ascii_downcase),
+            ((.mergedAt // .closedAt // "") | split("T")[0]),
+            (.title // "")
+          ]
+        | @tsv
+      '
+  done <<< "$worktrees_tsv"
+)"
 
 if [[ -z "$candidates" ]]; then
   echo "No worktrees with closed or merged PRs found."
