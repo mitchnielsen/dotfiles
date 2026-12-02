@@ -2,7 +2,7 @@
 # https://worktrunk.dev
 
 # Worktree path template: https://worktrunk.dev/config
-worktree-path = "{{ repo_path }}/../{{ branch | sanitize }}"
+worktree-path = "{{ repo_path }}/../{{ repo }}.{{ branch | sanitize }}"
 skip-shell-integration-prompt = true
 
 ##########
