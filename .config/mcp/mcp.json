@@ -28,6 +28,10 @@
     "prefect-internal-skills": {
       "type": "http",
       "url": "https://prefect-internal-skills.fastmcp.app/mcp"
+    },
+    "fastmcp-gateway": {
+      "type": "http",
+      "url": "https://horizon.prefect.io/mcp"
     }
   }
 }
