@@ -35,16 +35,6 @@ export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export PATH="/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS:$PATH"
 
-# 1Password environment variables (refresh with `op-env-refresh`)
-if [ -d "${HOME}/.config/op-env" ]; then
-  set -a
-  for _openv in "${HOME}"/.config/op-env/*.env(N); do
-    source "$_openv"
-  done
-  unset _openv
-  set +a
-fi
-
 # gcloud PATH (only present on work machines with gcloud installed)
 [[ -f "/opt/homebrew/share/google-cloud-sdk/path.zsh.inc" ]] && \
   source "/opt/homebrew/share/google-cloud-sdk/path.zsh.inc"
