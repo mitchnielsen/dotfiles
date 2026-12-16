@@ -106,24 +106,34 @@ local archive = {
       },
       actions: archive,
     },
-    // Ignore lifecycle events such as merges, closures, and reopenings.
+    // Ignore merges, closures, and reopenings. GitHub lists every reason a
+    // user is on a thread, so the state_change reason stays on later comments
+    // and is missing from merges. Match the event text in the body instead.
     {
       filter: {
         and: [
           github,
-          reason('state_change'),
+          {
+            or: [
+              { has: 'Merged #' },
+              { has: 'Closed #' },
+              { has: 'Reopened #' },
+            ],
+          },
         ],
       },
       actions: archive,
     },
-    // Ignore newly opened PRs received because a repository is watched.
-    // Subsequent comments do not contain this phrase and remain in the inbox.
+    // Ignore newly opened PRs received because a repository is watched,
+    // unless they mention the user or a team.
     {
       filter: {
         and: [
           github,
           reason('subscribed'),
           { has: 'wants to merge' },
+          { not: reason('mention') },
+          { not: reason('team_mention') },
         ],
       },
       actions: archive,
@@ -286,13 +296,36 @@ local archive = {
       actions: archive,
     },
     {
-      name: 'archive a PR state change',
+      name: 'archive a PR merge',
       messages: [{
         from: 'notifications@github.com',
-        cc: ['state_change@noreply.github.com'],
-        body: 'alice merged one commit into main.',
+        cc: ['review_requested@noreply.github.com', 'comment@noreply.github.com'],
+        body: 'Merged #5911 into main.',
       }],
       actions: archive,
+    },
+    {
+      name: 'archive a PR closure',
+      messages: [{
+        from: 'notifications@github.com',
+        cc: ['author@noreply.github.com', 'state_change@noreply.github.com'],
+        body: 'Closed #5912.',
+      }],
+      actions: archive,
+    },
+    {
+      name: 'keep a review on a PR whose state the user changed',
+      messages: [{
+        from: 'notifications@github.com',
+        cc: [
+          'review_requested@noreply.github.com',
+          'author@noreply.github.com',
+          'state_change@noreply.github.com',
+          'subscribed@noreply.github.com',
+        ],
+        body: '@alice approved this pull request.',
+      }],
+      actions: {},
     },
     {
       name: 'archive a newly opened watched PR',
@@ -302,6 +335,15 @@ local archive = {
         body: 'alice wants to merge two commits into main from feature.',
       }],
       actions: archive,
+    },
+    {
+      name: 'keep a newly opened watched PR that mentions the user',
+      messages: [{
+        from: 'notifications@github.com',
+        cc: ['mention@noreply.github.com', 'subscribed@noreply.github.com'],
+        body: 'alice wants to merge two commits into main from feature.',
+      }],
+      actions: {},
     },
     {
       name: 'keep a comment on a watched PR',
