@@ -129,14 +129,14 @@ function aws-off {
   unset AWS_PROFILE
 }
 
-# 1Password environment cache: snapshot `op environment show` to a file
+# 1Password environment cache: snapshot the Environment's secrets as dotenv
 # under ~/.config/op-env so every shell can source it without hitting `op`.
 function op-env-refresh() {
   local dir="${HOME}/.config/op-env"
   local id="7gwfr3jp2i4hdnf77eg5c7zzn4"
   local out="${dir}/default.env"
   mkdir -p "$dir" && chmod 700 "$dir"
-  if ! op environment read "$id" >"${out}.tmp"; then
+  if ! op environment secret list "$id" --reveal --format=dotenv >"${out}.tmp"; then
     rm -f "${out}.tmp"
     echo "op-env-refresh: failed" >&2
     return 1
